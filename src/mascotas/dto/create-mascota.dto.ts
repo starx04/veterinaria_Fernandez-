@@ -10,12 +10,12 @@ export class CreateMascotaDto {
     @IsString()
     chip?: string;
 
-    @IsOptional()
+
     @IsInt()
     @Min(0)
     peso?: number;
 
-    @IsOptional()
+
     @IsInt()
     @Min(0)
     edad?: number;
@@ -23,5 +23,6 @@ export class CreateMascotaDto {
     @IsBoolean()
     @IsOptional()
     vacunada?: boolean;
+    static especieId: any;
 
 }

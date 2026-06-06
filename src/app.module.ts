@@ -1,13 +1,26 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ConfigModule } from '@nestjs/config';
 import { EspeciesModule } from './especies/especies.module';
 import { MascotasModule } from './mascotas/mascotas.module';
 import { VetModule } from './vet/vet.module';
 
 @Module({
-  imports: [EspeciesModule, MascotasModule, VetModule],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      host: process.env.DB_HOST,
+      port: parseInt(process.env.DB_PORT || '5432', 10),
+      username: process.env.DB_USER,
+      password: process.env.DB_PASS,
+      database: process.env.DB_NAME,
+      entities: [__dirname + '/**/*.entity{.ts,.js}'],
+      synchronize: true,
+    }),
+    EspeciesModule,
+    MascotasModule,
+    VetModule,
+  ],
 })
 export class AppModule {}
